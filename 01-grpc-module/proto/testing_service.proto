@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package testing;
+
+// The testing service definition for demonstration and testing
+service TestingService {
+  // Simple greeting method
+  rpc SayHello (HelloRequest) returns (HelloResponse) {}
+  
+  // Arithmetic operation
+  rpc AddNumbers (NumbersRequest) returns (NumbersResponse) {}
+  
+  // String retrieval
+  rpc GetMessage (MessageRequest) returns (MessageResponse) {}
+}
+
+// Request and Response messages
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string greeting = 1;
+}
+
+message NumbersRequest {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message NumbersResponse {
+  int32 result = 1;
+}
+
+message MessageRequest {
+  string key = 1;
+}
+
+message MessageResponse {
+  string message = 1;
+  int64 timestamp = 2;
+}
